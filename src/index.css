@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@keyframes floatBg {
+  0% {
+    transform: scale(1.1) translateY(0);
+  }
+  50% {
+    transform: scale(1.12) translateY(-12px);
+  }
+  100% {
+    transform: scale(1.1) translateY(0);
+  }
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url("./bitcoin2.jpg") center/cover no-repeat;
+  z-index: -1;
+
+  transform: scale(1.1);
+  filter: brightness(0.6);
+  animation: floatBg 6s ease-in-out infinite;
+  transition: filter 2s ease;
+}
+
+body:hover::before {
+  filter: brightness(0.7);
+}
